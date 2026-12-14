@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#120d20">
+  <meta name="description" content="Recep ve Cansu için iki kişilik mini oyun dünyası.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="effects.css">
+  <link rel="stylesheet" href="rescue.css">
+  <title>Recep &amp; Cansu – Mini Oyun Dünyası</title>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar"><a class="brand" href="#home" aria-label="Ana menü"><span class="brand-mark">♡</span><span>R<span class="amp">&amp;</span>C <small>MINI OYUN DÜNYASI</small></span></a><span class="top-note">İki kişi, bol kahkaha <span>✦</span></span></header>
+  <main id="app">
+    <section id="homeScreen" class="screen active" aria-labelledby="mainTitle">
+      <div class="hero"><div class="eyebrow"><span></span> BİRLİKTE OYNA, BİRLİKTE GÜL <span></span></div><h1 id="mainTitle">Recep &amp; Cansu<br><em>Mini Oyun Dünyası</em></h1><p>İki mini oyun, sonsuz tatlı rekabet. Hangisine dalıyoruz?</p></div>
+      <div class="game-grid">
+        <article class="game-card bird-card"><div class="card-top"><span class="game-number">OYUN 01</span><span class="card-spark">✦</span></div><div class="preview bird-preview" aria-hidden="true"><span class="preview-cloud cloud-a"></span><span class="preview-cloud cloud-b"></span><span class="preview-pipe"></span><span class="preview-bird"><img src="assets/recep-kafa.jpeg" data-fallback="assets/recep-yedek.svg" alt=""></span><span class="preview-stars">✦　·　✧</span></div><h2>Kafa Kafaya</h2><p>Kanat çırp, engelleri aş, rekorunu tazele!</p><div class="card-footer"><span class="tag">REFLEKS • UÇUŞ</span><button class="primary-button" data-open="birdSetup">Oyuna gir <span>↗</span></button></div></article>
+        <article class="game-card bonk-card"><div class="card-top"><span class="game-number">OYUN 02</span><span class="card-spark">✧</span></div><div class="preview bonk-preview" aria-hidden="true"><span class="impact impact-one">POF!</span><span class="impact impact-two">✦</span><span class="preview-face"><img src="assets/recep-kafa.jpeg" data-fallback="assets/recep-yedek.svg" alt=""></span><span class="preview-mallet">🔨</span></div><h2>Beni Döv</h2><p>Oyuncaklarla komik tepkiler, sıfır ciddiyet!</p><div class="card-footer"><span class="tag">DOKUN • GÜL</span><button class="primary-button" data-open="bonkScreen">Oyuna gir <span>↗</span></button></div></article>
+        <article class="game-card rescue-card"><div class="card-top"><span class="game-number">OYUN 03</span><span class="card-spark">♡</span></div><div class="preview rescue-preview" aria-hidden="true"><div class="mini-platform"><i>☁</i><b>R</b><span>♥</span><i>▰</i><span>♥</span><i>▰</i><strong>♡</strong></div></div><h2>Cansu’yu Kurtar</h2><p>Bölümlü 2D platform macerasında kalpleri toplayıp Cansu’ya ulaş!</p><div class="card-footer"><span class="tag">BÖLÜMLER • MACERA</span><button class="primary-button" data-open="rescueScreen">Kurtarmaya git <span>↗</span></button></div></article>
+      </div><footer class="home-footer"><span>♥</span> Tatlı rekabet, sevgi dolu oyun <span>♥</span></footer>
+    </section>
+
+    <section id="birdSetup" class="screen" aria-labelledby="birdTitle">
+      <button class="back-button" data-home>← Ana menü</button><div class="section-heading"><span class="eyebrow">OYUN 01 · UÇUŞA HAZIRLAN</span><h1 id="birdTitle">Kafa Kafaya</h1><p>Kuş kafanı seç, boruların arasından süzül!</p></div>
+      <div class="character-picker" role="group" aria-label="Karakter seç">
+        <button class="character-choice selected" data-character="recep" aria-pressed="true"><span class="choice-photo"><img src="assets/recep-kafa.jpeg" data-fallback="assets/recep-yedek.svg" alt="Recep portresi"></span><b>Recep</b><small>Cesur kanat kaptanı</small></button>
+        <button class="character-choice" data-character="cansu" aria-pressed="false"><span class="choice-photo"><img src="assets/cansu-opucuk.jpeg" data-fallback="assets/cansu-yedek.svg" alt="Cansu portresi"></span><b>Cansu</b><small>Gökyüzünün yıldızı</small></button>
+      </div>
+      <div class="bird-records"><div><span>SEÇİLİ KARAKTER</span><strong id="selectedName">Recep</strong></div><div><span>EN İYİ SKOR</span><strong id="birdBest">0</strong></div></div>
+      <button id="startBird" class="primary-button start-button">Uçuşu başlat <span>✦</span></button>
+      <div id="birdGame" class="bird-game hidden"><div class="canvas-hud"><span>SKOR <b id="birdScore">0</b></span><span>REKOR <b id="gameBest">0</b></span><button id="birdSound" aria-label="Kafa Kafaya sesini kapat">🔊</button><button id="birdPause" aria-label="Oyunu duraklat">Ⅱ</button></div><div class="canvas-frame"><canvas id="birdCanvas" aria-label="Kafa Kafaya oyun alanı"></canvas><div id="birdOverlay" class="game-overlay"><div class="overlay-card"><span class="overlay-icon">🪽</span><h2 id="overlayTitle">Hazır mısın?</h2><p id="overlayText">Dokun veya tıkla, Recep havalansın!</p><button id="overlayAction" class="primary-button">Başla!</button></div></div></div><p class="game-hint">Ekrana dokun veya tıkla: kanat çırp! <span>⟡</span></p><button id="birdAgain" class="secondary-button hidden">↻ Yeniden başla</button></div>
+    </section>
+
+    <section id="bonkScreen" class="screen" aria-labelledby="bonkTitle">
+      <button class="back-button" data-home>← Ana menü</button><div class="section-heading"><span class="eyebrow">OYUN 02 · TAMAMEN ŞAKA</span><h1 id="bonkTitle">Beni Döv</h1><p class="welcome" id="welcomeMessage">Cansu geldi! Recep bugün biraz zorlanacak. 😄</p></div>
+      <div class="bonk-stats"><div class="stat-pill"><span>TOPLAM DOKUNUŞ</span><b id="bonkCount">0</b></div><div class="stat-pill"><span>ENERJİ</span><div class="energy-track"><div id="energyFill"></div></div></div></div>
+      <div class="bonk-stage" id="bonkStage"><div class="stage-glow"></div><div id="character" class="bonk-character stickman"><div class="character-aura"></div><svg class="stick-body" viewBox="0 0 140 145" aria-hidden="true"><path d="M70 8v54M70 25 22 55M70 25l48 30M70 62 36 132M70 62l34 70" fill="none" stroke="#ffe5f6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="m22 55-9-9m9 9 11 3m85-3 9-10m-9 10-11 3M36 132l-9 5m9-5 4 10m64-10 9 5m-9-5-4 10" fill="none" stroke="#ffc1e6" stroke-width="5" stroke-linecap="round"/></svg><img id="bonkFace" src="assets/recep-kafa.jpeg" data-fallback="assets/recep-yedek.svg" alt="Recep'in fotoğrafı, çöp adam karakterinin kafası"><span class="cheek cheek-left"></span><span class="cheek cheek-right"></span><span class="body-label">RECEP</span></div><div id="comicBurst" class="comic-burst" aria-live="polite"></div><div id="particles" class="particles" aria-hidden="true"></div><div id="stageMessage" class="stage-message">Dokun da kahkaha başlasın!</div></div>
+      <div class="tool-label">EĞLENCELİ EFEKTİNİ SEÇ</div><div class="tool-picker" role="group" aria-label="Komik efekt seç"><button class="tool selected" data-tool="glove" aria-pressed="true"><span>🥊</span><b>Yumruk</b></button><button class="tool" data-tool="foam" aria-pressed="false"><span>🪄</span><b>Köpük sopa</b></button><button class="tool" data-tool="hammer" aria-pressed="false"><span>🔨</span><b>Oyuncak tokmak</b></button></div>
+      <div class="bonk-controls"><button id="soundToggle" class="secondary-button" aria-pressed="true">🔊 Ses açık</button><button id="resetBonk" class="secondary-button">↻ Sayacı sıfırla</button></div><p id="voiceStatus" class="voice-status" role="status">🎙️ Kayıtlı sesler: dokunuşlarda komik replikler, enerji azalınca sevgi sözü.</p><p class="safety-note">Tamamen çizgi film şakasıdır. Gerçekçi darbe, yaralanma veya kan efekti yoktur. 💜</p>
+    </section>
+
+    <section id="rescueScreen" class="screen" aria-labelledby="rescueTitle">
+      <button class="back-button" data-home>← Ana menü</button><div class="section-heading"><span class="eyebrow">OYUN 03 · HİKÂYELİ PLATFORM MACERASI</span><h1 id="rescueTitle">Cansu’yu Kurtar</h1><p>Koş, zıpla, kalpleri topla ve bölümleri geç!</p></div>
+      <div class="rescue-hud"><span class="rescue-level" id="platformLevel">BÖLÜM 1</span><span>♥ <b id="rescueHearts">0 / 3</b></span><span>★ <b id="rescueScore">0</b></span><span>● <b id="rescueLives">3</b></span><button id="rescueSound" aria-label="Kurtarma oyunu sesini kapat">🔊</button><button id="resetRescue" aria-label="Bölümü yeniden başlat">↻</button></div>
+      <div class="platform-frame"><canvas id="platformCanvas" aria-label="Cansu’yu kurtarma 2D platform oyunu"></canvas><div id="platformOverlay" class="game-overlay"><div class="overlay-card"><span id="platformStoryIcon" class="overlay-icon">📜</span><h2 id="platformStoryTitle">Bir mektup, bir macera!</h2><p id="platformStoryText"></p><div class="cutscene-stage"><figure id="recepCutscene" class="cutscene-person"><img src="assets/recep-kafa.jpeg" data-fallback="assets/recep-yedek.svg" alt="Recep"><figcaption>RECEP</figcaption></figure><div class="dialogue"><small id="cutsceneSpeaker">ANLATICI</small><p id="cutsceneLine"></p><div id="cutsceneDots" class="cutscene-dots"></div></div><figure id="cansuCutscene" class="cutscene-person"><img src="assets/cansu-opucuk.jpeg" data-fallback="assets/cansu-yedek.svg" alt="Cansu"><figcaption>CANSU</figcaption></figure></div><button id="platformAction" class="primary-button">Maceraya başla!</button></div></div></div>
+      <div id="platformMessage" class="platform-message" aria-live="polite">Üç kalbi bul, şirin jellerden kaçın ve Cansu’ya ulaş!</div>
+      <p class="platform-control-hint">← → oklarına dokun veya basılı tutarak koş · Zıpla’ya dokun</p><div class="platform-controls" aria-label="Dokunmatik oyun kontrolleri"><div class="move-controls"><button data-platform-dir="-1" aria-label="Sola koş">◀</button><button data-platform-dir="1" aria-label="Sağa koş">▶</button></div><button id="jumpButton" class="jump-button" aria-label="Zıpla">ZıPLA <span>⤴</span></button></div>
+    </section>
+  </main>
+  <footer class="site-footer">Yapım aşamasında bolca sevgi serpiştirildi <span>♥</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
