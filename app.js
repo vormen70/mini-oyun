@@ -77,6 +77,7 @@
     if (rescue.raf && destination !== 'rescueScreen') rescue.stop();
     showScreen(destination);
     if (destination === 'bonkScreen') greetCansu();
+    if (destination === 'loveStoryScreen') loveStory.enter();
   }));
 
   // Use locally bundled friendly portraits whenever a remote image is unavailable.
@@ -769,6 +770,281 @@
   rescue.cansuImage = new Image(); rescue.cansuImage.src = characters.cansu.src; rescue.cansuImage.onerror = () => { rescue.cansuImage.onerror = null; rescue.cansuImage.src = characters.cansu.fallback; };
   rescue.init();
   window.setInterval(() => { if (energy < 100) { energy = Math.min(100, energy + 1.4); if (energy >= 70) loveLinePlayed = false; renderEnergy(); } }, 150);
+
+  const coupleQuestions = [
+    ['Boş bir pazar gününde en çok hangisini seçer?', 'Evde film gecesi', 'Sahil yürüyüşü', 'Birlikte oyun oynamak'],
+    ['Küçük bir sürpriz olarak hangisi daha çok hoşuna gider?', 'El yazısıyla bir not', 'Sevdiği bir atıştırmalık', 'Birlikte mini gezi'],
+    ['Tatlı menüsünden hangisini seçme ihtimali yüksek?', 'Çikolatalı pasta', 'Dondurma', 'Waffle'],
+    ['Uzun bir akşamı güzelleştirmek için hangisi yeter?', 'Güzel bir sohbet', 'Komik bir film', 'Müzik ve dans'],
+    ['Yolculuk müziği için hangisini açar?', 'Neşeli pop şarkıları', 'Sakin akustik parçalar', 'Eski favoriler'],
+    ['Yeni bir şehirde ilk nereye bakmak ister?', 'Yerel bir kafe', 'Manzaralı bir yer', 'Tatlıcı veya fırın'],
+    ['Yağmurlu bir günde en çok ne yapmak ister?', 'Battaniye altında film', 'Birlikte yemek yapmak', 'Yağmurda kısa yürüyüş'],
+    ['Kahvaltıda hangisini seçer?', 'Peynirli omlet', 'Meyve ve yoğurt', 'Sıcak poğaça'],
+    ['Pikniğe giderken çantaya ilk ne koyar?', 'Meyve ve atıştırmalık', 'Kahve veya çay', 'Bir oyun destesi'],
+    ['Bir tatil için hangisi ona daha çekici gelir?', 'Deniz kenarında dinlenmek', 'Doğada yürümek', 'Küçük şehirleri keşfetmek'],
+    ['Birlikte yemek yaparken hangi görevi alır?', 'Malzemeleri hazırlamak', 'Tarifi yönetmek', 'Tadına bakıp yorum yapmak'],
+    ['Kafede içecek seçerken hangisine yönelir?', 'Sütlü kahve', 'Soğuk meyveli içecek', 'Çay'],
+    ['İki kişilik oyun gecesinde hangisini seçer?', 'Kart oyunu', 'Bilmece veya bulmaca', 'Hareketli bir yarışma'],
+    ['Fotoğraf çekerken en çok hangi kareyi sever?', 'Doğal bir gülüş', 'Güzel bir manzara', 'Komik bir poz'],
+    ['Çiçek kokularından hangisini daha çok beğenir?', 'Gül', 'Lavanta', 'Yasemin'],
+    ['Film gecesinde hangi tür daha çok ilgisini çeker?', 'Komedi', 'Macera', 'Animasyon'],
+    ['Film izlerken hangi atıştırmalık eşlik etsin?', 'Patlamış mısır', 'Çikolata', 'Cips'],
+    ['Lunaparkta ilk hangi oyuncağa biner?', 'Dönme dolap', 'Atlı karınca', 'Hızlı tren'],
+    ['Bir geziden hatıra olarak ne saklar?', 'Bir fotoğraf', 'Küçük bir bilet veya kart', 'Oradan alınmış ufak bir eşya'],
+    ['Akşam yürüyüşünde hangi rota hoşuna gider?', 'Işıklarla dolu sokaklar', 'Sahil yolu', 'Sessiz bir park'],
+    ['Konaklama yeri seçerken ilk neye bakar?', 'Güzel manzara', 'Rahat yatak ve oda', 'Merkeze yakınlık'],
+    ['Bir saat boş vakti olsa ne yapmak ister?', 'Müzik dinlemek', 'Bir şeyler çizmek veya yazmak', 'Kısa bir yürüyüş'],
+    ['Sabah güne başlarken hangisi iyi gelir?', 'Bir fincan kahve', 'Güzel bir mesaj', 'Biraz daha uyumak'],
+    ['Beklenmedik bir hediye olarak hangisini seçer?', 'Kitap', 'Küçük bir aksesuar', 'Sevdiği bir yiyecek'],
+    ['Doğum gününde hangi plan daha çok hoşuna gider?', 'Yakın arkadaşlarla buluşmak', 'Sakin bir akşam', 'Küçük bir sürpriz gezi'],
+    ['Hediye paketinde hangisine daha çok sevinir?', 'El yazısı not', 'Renkli kurdele', 'Komik bir çizim'],
+    ['Sahil günü için yanına ne alır?', 'Güneş gözlüğü', 'Kitap veya dergi', 'Top ya da uçurtma'],
+    ['Doğa yürüyüşünde en çok neyi fark eder?', 'Güzel manzaraları', 'Kuş seslerini', 'Yol üzerindeki ilginç şeyleri'],
+    ['Birlikte dans etseniz hangi müzik çalsın?', 'Hareketli pop', 'Yavaş bir şarkı', 'Eski bir dans parçası'],
+    ['Birlikte yeni bir hobiye başlasanız hangisini dener?', 'Seramik veya resim', 'Yeni tarifler denemek', 'Fotoğraf çekmek'],
+    ['Hafta sonu kaçamağında hangisini tercih eder?', 'Sahil kasabası', 'Orman evi', 'Tarihi bir kent'],
+    ['Soğuk akşamda hangi rahatlık daha güzel?', 'Yumuşak battaniye', 'Sıcak içecek', 'Kalın çoraplar'],
+    ['Ortak çalma listesine hangi şarkılar girsin?', 'Dans ettirenler', 'Sakin ve romantik olanlar', 'İkinizin eski favorileri'],
+    ['Küçük bir randevuda nereye gitmek ister?', 'Yeni açılan kafe', 'Kitapçı ve kahve', 'Sahil veya park'],
+    ['Gece acıkınca hangisini seçer?', 'Tost', 'Meyveli yoğurt', 'Tatlı bir atıştırmalık'],
+    ['Birlikte gezilecek kapalı mekân hangisi?', 'Sanat galerisi', 'Akvaryum', 'Kitapçı'],
+    ['Yol tarifi karışırsa nasıl davranır?', 'Haritaya bakar', 'Birine sorar', 'Bunu yeni bir keşfe çevirir'],
+    ['Birlikte hangi yeni beceriyi öğrenmek ister?', 'Bir dans figürü', 'Yeni bir yemek tarifi', 'Birkaç yabancı kelime'],
+    ['Evdeki küçük bir köşeyi nasıl düzenler?', 'Rahat minderler ekler', 'Fotoğraf ve anılar asar', 'Bitkilerle renklendirir'],
+    ['Moralini yükselten iltifat hangisi?', 'Gülüşüyle ilgili olan', 'Emek verdiği bir şeyle ilgili olan', 'Kişiliğiyle ilgili olan'],
+    ['Birlikte güzel anı hatırlarken neyi anlatmayı seçer?', 'İlk buluşmadan komik bir an', 'Birlikte gidilen bir yer', 'İkinizin küçük bir şakası'],
+    ['Dinlenmek için hangisini tercih eder?', 'Sessiz bir oda', 'Açık havada oturmak', 'Müzik açıp uzanmak'],
+    ['Sürpriz bir gezi teklifinde ne duymayı ister?', 'Nereye gittiğimiz belli olsun', 'Yol boyunca öğrenelim', 'Önce güzel bir ipucu ver'],
+    ['Odaya hangi bitkiyi koymayı seçer?', 'Sukulent', 'Papatya', 'Küçük bir sarmaşık'],
+    ['Birlikte kullanacağınız renk hangisi olsun?', 'Gül kurusu', 'Gece moru', 'Deniz mavisi'],
+    ['Bir hikâyenin kahramanı olsa hangi rolü seçer?', 'Cesur kâşif', 'Komik yardımcı', 'Gizem çözen dedektif'],
+    ['Hafta sonu için küçük bir meydan okuma seçse?', 'Yeni bir tatlı denemek', 'Birlikte 10 bin adım atmak', 'Telefonları bırakıp sohbet etmek'],
+    ['Hava birden değişse hangi planı seçer?', 'İçeride oyun gecesi', 'Şemsiyeyle kısa yürüyüş', 'Sıcak bir içecek molası'],
+    ['Günün sonunda hangi küçük ritüel iyi gelir?', 'Günün en güzel anını anlatmak', 'Birlikte müzik dinlemek', 'Yarın için minik plan yapmak'],
+    ['Bir mevsimi birlikte uzatabilse hangisini seçer?', 'İlkbahar çiçekleri', 'Yaz akşamları', 'Kışın battaniye keyfi']
+  ].map(([text, ...options]) => ({ text, options }));
+  const dateScenes = [
+    { icon: '🌅', text: 'Sahil boyunca gün batımı başlıyor. İlk ne yapalım?', options: [{ label: 'Yan yana oturup manzarayı izleyelim', style: 'cozy' }, { label: 'Kıyıda yeni bir yer keşfedelim', style: 'adventure' }, { label: 'Birbirimize komik bir anımızı anlatalım', style: 'memories' }] },
+    { icon: '🎡', text: 'Lunaparkın ışıkları yanıyor. Sıradaki planımız?', options: [{ label: 'Dönme dolapta sakin bir tur', style: 'cozy' }, { label: 'En hızlı oyuncağa birlikte binmek', style: 'adventure' }, { label: 'Fotoğraf kabininde komik pozlar', style: 'memories' }] },
+    { icon: '🌙', text: 'Gecenin sonunda gökyüzü yıldızlarla dolu. Bu anı nasıl tamamlayalım?', options: [{ label: 'Sessizce yıldızları seyredelim', style: 'cozy' }, { label: 'Gece yürüyüşüne çıkalım', style: 'adventure' }, { label: 'Birbirimize güzel bir dilek söyleyelim', style: 'memories' }] }
+  ];
+  const coupleEndings = {
+    cozy: { icon: '🧸', title: 'Sıcacık bir hikâye', text: 'Sizin en güzel maceranız; sakin anları, uzun sohbetleri ve yan yana olmayı paylaşmak.' },
+    adventure: { icon: '✨', title: 'Bitmeyen keşif', text: 'Birlikte yeni yerler görmeye, bol bol gülmeye ve her köşede başka bir anı bulmaya hazırsınız.' },
+    memories: { icon: '💌', title: 'Anı koleksiyonu', text: 'Sizin hikâyeniz küçük sürprizler, tatlı şakalar ve tekrar tekrar anlatacağınız anlarla dolu.' }
+  };
+  const coupleSymbols = ['🌙', '🌷', '☕', '🍓', '🎵', '💌'];
+  const roomParts = [
+    { key: 'theme', title: 'Önce duvarın havasını seçin', choices: [{ label: 'Gül kurusu', value: 'rose', emoji: '🌹' }, { label: 'Gece moru', value: 'night', emoji: '🌙' }, { label: 'Deniz camı', value: 'sea', emoji: '🌊' }] },
+    { key: 'seat', title: 'Odanın rahat köşesine ne koyalım?', choices: [{ label: 'Yumuşak koltuk', value: '🛋️' }, { label: 'Pencere kenarı puf', value: '🪑' }, { label: 'Birlikte uzanmalık sedir', value: '🛏️' }] },
+    { key: 'light', title: 'Akşam ışığı nasıl olsun?', choices: [{ label: 'Sıcacık abajur', value: '🏮' }, { label: 'Minik mum ışıkları', value: '🕯️' }, { label: 'Yıldızlı ışık zinciri', value: '✨' }] },
+    { key: 'rug', title: 'Zemine hangi dokunuş yakışır?', choices: [{ label: 'Çiçek desenli halı', value: '🌸' }, { label: 'Ay şeklinde kilim', value: '🌙' }, { label: 'Renkli yuvarlak halı', value: '🟣' }] },
+    { key: 'plant', title: 'Son olarak hangi bitkiyi ekleyelim?', choices: [{ label: 'Papatyalar', value: '🌼' }, { label: 'Minik salon bitkisi', value: '🪴' }, { label: 'Gül dalları', value: '🌹' }] }
+  ];
+  const loveProfile = store.get('miniWorldCoupleStory', { best: 0, plays: 0 });
+  const loveStory = {
+    phase: 'intro', score: 0, quizDeck: [], questionPoolSize: coupleQuestions.length, quizIndex: 0, selfAnswer: null, guessAnswer: null, quizCorrect: false, quizSkipped: false,
+    memoryCards: [], memorySelected: [], memoryNeedsHide: false, memoryPairsFound: 0,
+    speedPlayer: 0, speedCount: 0, speedStartedAt: 0, speedResults: [], dateIndex: 0,
+    dateStyles: { cozy: 0, adventure: 0, memories: 0 }, roomStep: 0, roomDesign: {}, saved: false,
+    get content() { return $('#loveContent'); },
+    init() { this.render(); },
+    enter() { this.render(); },
+    button(label, action, options = {}) {
+      const button = document.createElement('button'); button.type = 'button';
+      button.classList.add(options.memory ? 'love-memory-card' : 'love-choice');
+      if (options.variant) button.classList.add(options.variant);
+      if (options.index !== undefined) button.dataset.index = String(options.index);
+      button.textContent = label; button.addEventListener('click', action); this.content.appendChild(button); return button;
+    },
+    note(text, className = 'love-note') {
+      const note = document.createElement('p'); note.classList.add(className); note.textContent = text; this.content.appendChild(note); return note;
+    },
+    setScene(icon, title, text, chapter) {
+      $('#loveSceneIcon').textContent = icon; $('#loveSceneTitle').textContent = title;
+      $('#loveSceneText').textContent = text; $('#loveChapterLabel').textContent = chapter;
+      $('#loveScore').textContent = this.score; $('#loveBest').textContent = Number(loveProfile.best) || 0;
+      this.content.replaceChildren();
+    },
+    startQuiz() {
+      const deck = [...coupleQuestions];
+      for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+      this.quizDeck = deck.slice(0, 10); this.quizIndex = 0; this.selfAnswer = null; this.guessAnswer = null;
+      this.quizCorrect = false; this.quizSkipped = false; this.phase = 'quiz-self'; this.render();
+    },
+    render() {
+      const respondent = this.quizIndex % 2 === 0 ? 'Recep' : 'Cansu';
+      const guesser = respondent === 'Recep' ? 'Cansu' : 'Recep';
+      if (this.phase === 'intro') {
+        this.setScene('💌', 'İki Kalp, Tek Macera', 'Bir sahil yürüyüşüyle başlayan ortak hikâyenizde tahmin edin, eşleştirin ve randevu planınızı seçin. Telefonu sırayla birbirinize verin.', 'BAŞLANGIÇ');
+        this.note('Oyun tek telefonda, sırayla oynanır. Cevaplarınız kaydedilmez; yalnızca en yüksek puan saklanır.');
+        this.button('Maceraya başla', () => this.startQuiz());
+      } else if (this.phase === 'quiz-self') {
+        const item = this.quizDeck[this.quizIndex];
+        this.setScene('👀', 'Beni ne kadar tanıyorsun?', `Sıra ${respondent}'te. Kendin için içinden bir cevap seç; partnerin cevabı görmeden tahmin edecek.`, `1. BÖLÜM · ${this.quizIndex + 1}/${this.quizDeck.length}`);
+        $('#loveChapterLabel').textContent = `1. BÖLÜM · ${this.quizIndex + 1}/10`;
+        $('#loveSceneText').textContent = `${respondent}, ${item.text}`;
+        item.options.forEach((option, index) => this.button(option, () => { this.selfAnswer = index; this.phase = 'quiz-pass'; this.render(); }));
+        this.button('Bu soruyu pas geç', () => this.skipQuestion(), { variant: 'secondary' });
+      } else if (this.phase === 'quiz-pass') {
+        this.setScene('🔄', 'Telefonu ver', `${respondent} cevabını seçti ve gizlendi. Şimdi telefonu ${guesser}'e verin; cevap görünmeden tahmin etsin.`, `1. BÖLÜM · ${this.quizIndex + 1}/10`);
+        this.note('Cevap, tahmin tamamlanana kadar ekranda gösterilmez.');
+        this.button(`${guesser} tahmin etsin`, () => { this.phase = 'quiz-guess'; this.render(); });
+      } else if (this.phase === 'quiz-guess') {
+        const item = this.quizDeck[this.quizIndex];
+        this.setScene('🔍', 'Sence ne seçti?', `${guesser}, ${respondent} için bir tahmin yap: ${item.text}`, `1. BÖLÜM · ${this.quizIndex + 1}/10`);
+        item.options.forEach((option, index) => this.button(option, () => this.guessQuestion(index)));
+        this.button('Tahmini pas geç', () => { this.quizSkipped = true; this.phase = 'quiz-result'; this.render(); }, { variant: 'secondary' });
+      } else if (this.phase === 'quiz-result') {
+        const item = this.quizDeck[this.quizIndex];
+        const correct = this.quizCorrect;
+        this.setScene(correct ? '💞' : '💬', correct ? 'Aynı frekanstasınız!' : 'İşte cevabı!', correct ? `${guesser} doğru tahmin etti: ${item.options[this.selfAnswer]}. +10 kalp puanı!` : this.quizSkipped ? `${respondent} şunu seçmişti: ${item.options[this.selfAnswer]}. Pas geçmek de serbest!` : `${respondent} şunu seçmişti: ${item.options[this.selfAnswer]}. Birbirinizi tanımak için güzel bir ipucu.`, `1. BÖLÜM · ${this.quizIndex + 1}/10`);
+        this.button(this.quizIndex + 1 === this.quizDeck.length ? 'Hafıza oyununa geç' : 'Sıradaki soru', () => this.nextQuestion());
+      } else if (this.phase === 'memory') {
+        this.setScene('🧠', 'Tatlı anıları eşleştir', 'Aynı simgeleri bulmak için kartlara dokunun. Bütün çiftleri ortaya çıkarın!', '2. BÖLÜM · HAFIZA');
+        this.note(this.memoryNeedsHide ? 'Kartlar farklı. Kapatıp yeniden deneyin.' : `Bulunan çift: ${this.memoryPairsFound}/6`);
+        const grid = document.createElement('div'); grid.classList.add('love-memory-grid'); this.content.appendChild(grid);
+        this.memoryCards.forEach((card, index) => {
+          const button = document.createElement('button'); button.type = 'button'; button.classList.add('love-memory-card');
+          if (card.revealed || card.matched) button.classList.add('open'); if (card.matched) button.classList.add('matched');
+          button.setAttribute('aria-label', card.matched || card.revealed ? `Açık kart: ${card.emoji}` : `Kapalı kart ${index + 1}`);
+          button.textContent = card.matched || card.revealed ? card.emoji : '♡';
+          button.disabled = card.matched || card.revealed || this.memoryNeedsHide;
+          button.addEventListener('click', () => this.pickMemory(index)); grid.appendChild(button);
+        });
+        if (this.memoryNeedsHide) this.button('Kartları kapat', () => this.hideMemoryCards(), { variant: 'secondary' });
+      } else if (this.phase === 'memory-result') {
+        this.setScene('💗', 'Hafıza tamamlandı!', 'Altı kalp çiftini buldunuz. Şimdi kalp dokunma yarışında sırayla deneyin.', '2. BÖLÜM · TAMAMLANDI');
+        this.button('Kalp yarışına geç', () => this.startSpeed());
+      } else if (this.phase === 'speed-ready') {
+        const player = this.speedPlayer === 0 ? 'Recep' : 'Cansu';
+        this.setScene('💓', 'Kalp ritmi', `Sıra ${player}'te. Hazır olunca başla düğmesine dokun; ardından 10 kalbe olabildiğince hızlı dokun.`, '3. BÖLÜM · KALP RİTMİ');
+        this.button(`${player} başlasın`, () => this.startSpeedRun());
+      } else if (this.phase === 'speed-playing') {
+        const player = this.speedPlayer === 0 ? 'Recep' : 'Cansu';
+        this.setScene('💓', `${player}, kalpleri yakala!`, 'On dokunuşu tamamla. Süreniz sonrasında gösterilecek.', '3. BÖLÜM · KALP RİTMİ');
+        const count = document.createElement('p'); count.classList.add('love-tap-count'); count.textContent = `${this.speedCount}/10`; this.content.appendChild(count);
+        const button = document.createElement('button'); button.type = 'button'; button.classList.add('love-tap-button'); button.textContent = 'DOKUN 💗'; button.setAttribute('aria-label', 'Kalbe dokun'); button.addEventListener('click', () => this.tapSpeed()); this.content.appendChild(button);
+      } else if (this.phase === 'speed-result') {
+        const player = this.speedPlayer === 0 ? 'Recep' : 'Cansu';
+        this.setScene('⏱️', `${player} tamamladı!`, `On kalbe ${this.speedResults[this.speedPlayer].toFixed(1)} saniyede dokundu.`, '3. BÖLÜM · SONUÇ');
+        this.button(this.speedPlayer === 0 ? 'Telefonu Cansu’ya ver' : 'İkinizin sonucunu gör', () => {
+          if (this.speedPlayer === 0) { this.speedPlayer = 1; this.phase = 'speed-ready'; }
+          else this.showSpeedSummary();
+          this.render();
+        });
+      } else if (this.phase === 'speed-summary') {
+        const [recepTime, cansuTime] = this.speedResults;
+        const result = Math.abs(recepTime - cansuTime) < .05 ? 'Berabere! Kalp ritminiz aynı.' : `${recepTime < cansuTime ? 'Recep' : 'Cansu'} bu tur biraz daha hızlıydı.`;
+        this.setScene('🏁', 'İkiniz de kazandınız', `${result} Takım çalışması bonusu: +${this.speedBonus} puan.`, '3. BÖLÜM · TAMAMLANDI');
+        this.button('Ortak odanızı tasarlayın', () => this.startRoom());
+      } else if (this.phase === 'room-design') {
+        const part = roomParts[this.roomStep], player = this.roomStep % 2 === 0 ? 'Recep' : 'Cansu';
+        this.setScene('🛋️', 'Birlikte hayalinizdeki odayı kurun', `Sıra ${player}'te · ${part.title}`, `4. BÖLÜM · ${this.roomStep + 1}/${roomParts.length}`);
+        this.addRoomVisual();
+        part.choices.forEach(choice => this.button(choice.label, () => this.chooseRoom(part.key, choice.value)));
+      } else if (this.phase === 'room-result') {
+        this.setScene('🏡', 'Ortak odanız hazır!', 'Her seçiminizi odaya yerleştirdik. Tasarımınıza bakın; şimdi randevu hikâyenizin finalini seçin.', '4. BÖLÜM · TAMAMLANDI');
+        this.addRoomVisual();
+        this.button('Randevu hikâyesine geç', () => { this.phase = 'story-choice'; this.dateIndex = 0; this.render(); });
+      } else if (this.phase === 'story-choice') {
+        const scene = dateScenes[this.dateIndex];
+        this.setScene(scene.icon, 'Randevuda sıradaki an', scene.text, `5. BÖLÜM · ${this.dateIndex + 1}/${dateScenes.length}`);
+        scene.options.forEach(option => this.button(option.label, () => this.chooseDate(option.style)));
+      } else if (this.phase === 'ending') {
+        const ending = coupleEndings[this.bestStyle()];
+        if (!this.saved) {
+          this.saved = true; loveProfile.plays = (Number(loveProfile.plays) || 0) + 1;
+          loveProfile.best = Math.max(Number(loveProfile.best) || 0, this.score); store.set('miniWorldCoupleStory', loveProfile);
+        }
+        this.setScene(ending.icon, ending.title, ending.text, 'HİKÂYENİZ TAMAMLANDI');
+        this.note(`Ortak skorunuz: ${this.score} · Tamamlanan macera: ${loveProfile.plays}`);
+        this.button('Hikâyeyi yeniden oyna', () => this.newRun());
+      }
+    },
+    skipQuestion() {
+      if (this.phase === 'quiz-self') { this.nextQuestion(); return; }
+      this.quizSkipped = true; this.quizCorrect = false; this.phase = 'quiz-result'; this.render();
+    },
+    guessQuestion(index) {
+      this.guessAnswer = index; this.quizCorrect = index === this.selfAnswer; this.quizSkipped = false;
+      if (this.quizCorrect) this.score += 10; this.phase = 'quiz-result'; this.render();
+    },
+    nextQuestion() {
+      this.quizIndex++; this.selfAnswer = null; this.guessAnswer = null; this.quizSkipped = false;
+      if (this.quizIndex >= this.quizDeck.length) this.startMemory();
+      else { this.phase = 'quiz-self'; this.render(); }
+    },
+    startMemory() {
+      const deck = coupleSymbols.flatMap((emoji, pair) => [{ emoji, pair, revealed: false, matched: false }, { emoji, pair, revealed: false, matched: false }]);
+      for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+      this.memoryCards = deck; this.memorySelected = []; this.memoryNeedsHide = false; this.memoryPairsFound = 0; this.phase = 'memory'; this.render();
+    },
+    pickMemory(index) {
+      if (this.memoryNeedsHide) return;
+      const card = this.memoryCards[index]; if (!card || card.revealed || card.matched) return;
+      card.revealed = true; this.memorySelected.push(index);
+      if (this.memorySelected.length === 2) {
+        const [first, second] = this.memorySelected.map(item => this.memoryCards[item]);
+        if (first.pair === second.pair) {
+          first.matched = true; second.matched = true; this.memoryPairsFound++; this.score += 5; this.memorySelected = [];
+          if (this.memoryPairsFound === coupleSymbols.length) this.phase = 'memory-result';
+        } else this.memoryNeedsHide = true;
+      }
+      this.render();
+    },
+    hideMemoryCards() {
+      this.memorySelected.forEach(index => { this.memoryCards[index].revealed = false; });
+      this.memorySelected = []; this.memoryNeedsHide = false; this.render();
+    },
+    startSpeed() { this.speedPlayer = 0; this.speedResults = []; this.speedBonus = 0; this.phase = 'speed-ready'; this.render(); },
+    startSpeedRun() { this.speedCount = 0; this.speedStartedAt = performance.now(); this.phase = 'speed-playing'; this.render(); },
+    tapSpeed() {
+      if (this.phase !== 'speed-playing') return;
+      this.speedCount++;
+      if (this.speedCount >= 10) {
+        this.speedResults[this.speedPlayer] = Math.max(.1, (performance.now() - this.speedStartedAt) / 1000);
+        this.phase = 'speed-result';
+      }
+      this.render();
+    },
+    showSpeedSummary() {
+      const [recepTime, cansuTime] = this.speedResults;
+      this.speedBonus = 10;
+      this.score += this.speedBonus; this.phase = 'speed-summary';
+    },
+    startRoom() { this.roomStep = 0; this.roomDesign = {}; this.phase = 'room-design'; this.render(); },
+    addRoomVisual() {
+      const room = document.createElement('div'); room.classList.add('room-stage');
+      room.dataset.theme = this.roomDesign.theme || 'night';
+      const add = (className, content) => { const item = document.createElement('span'); item.classList.add(className); item.textContent = content; room.appendChild(item); };
+      add('room-window', this.roomDesign.theme === 'rose' ? '🌅' : this.roomDesign.theme === 'sea' ? '🌊' : '🌙');
+      add('room-wall-art', '💞'); add('room-seat', this.roomDesign.seat || '🛋️');
+      add('room-light', this.roomDesign.light || '🏮'); add('room-rug', this.roomDesign.rug || '🌸');
+      add('room-plant', this.roomDesign.plant || '🪴');
+      const floor = document.createElement('div'); floor.classList.add('room-floor'); room.appendChild(floor);
+      this.content.appendChild(room);
+    },
+    chooseRoom(key, value) {
+      this.roomDesign[key] = value; this.score += 3; this.roomStep++;
+      if (this.roomStep >= roomParts.length) this.phase = 'room-result';
+      this.render();
+    },
+    chooseDate(style) {
+      this.dateStyles[style]++; this.score += 2; this.dateIndex++;
+      if (this.dateIndex >= dateScenes.length) this.phase = 'ending'; this.render();
+    },
+    bestStyle() {
+      return Object.keys(this.dateStyles).sort((a, b) => this.dateStyles[b] - this.dateStyles[a])[0];
+    },
+    newRun() {
+      this.phase = 'intro'; this.score = 0; this.quizDeck = []; this.quizIndex = 0; this.selfAnswer = null; this.guessAnswer = null;
+      this.quizCorrect = false; this.quizSkipped = false; this.memoryCards = []; this.memorySelected = [];
+      this.memoryNeedsHide = false; this.memoryPairsFound = 0; this.speedPlayer = 0; this.speedResults = [];
+      this.dateIndex = 0; this.dateStyles = { cozy: 0, adventure: 0, memories: 0 }; this.roomStep = 0; this.roomDesign = {}; this.saved = false; this.render();
+    }
+  };
+  loveStory.init();
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}), { once: true });
