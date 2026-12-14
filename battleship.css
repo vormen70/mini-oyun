@@ -1,0 +1,180 @@
+/* Amiral Battı: a small, touch-first naval arcade for one shared device. */
+.fleet-preview{position:relative;isolation:isolate;background:linear-gradient(180deg,#524267 0%,#314f70 52%,#153049 100%);}
+.fleet-preview::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:repeating-linear-gradient(176deg,#3e8a9c33 0 3px,transparent 4px 16px),linear-gradient(#36718a,#162b47);}
+.fleet-preview-ship{position:relative;z-index:2;width:min(77%,310px);overflow:visible;filter:drop-shadow(0 11px 7px #0b172b88);animation:fleetFloat 3s ease-in-out infinite;}
+.fleet-waterline{position:absolute;z-index:3;bottom:21%;left:16%;width:68%;height:12px;border-radius:50%;border-top:2px solid #9fe7e7aa;filter:blur(1px);}
+.sonar-ring{position:absolute;z-index:1;left:50%;top:53%;width:82px;height:82px;border:1px solid #9de8dc75;border-radius:50%;transform:translate(-50%,-50%);animation:sonarPulse 3s ease-out infinite;}
+.sonar-b{animation-delay:1.5s}.fleet-star{position:absolute;z-index:2;right:19%;top:23%;color:#ffe5b3;font-size:17px;text-shadow:0 0 12px #fff0c9;animation:fleetBlink 2s infinite alternate;}
+.battleship-content{width:min(100%,650px);margin:0 auto;display:grid;gap:13px;}
+.naval-intro-card,.naval-handoff-card,.naval-shot-card,.naval-finish-card{overflow:hidden;border:1px solid #534461;border-radius:22px;background:linear-gradient(150deg,#211c2d,#171522 70%);box-shadow:0 18px 48px #05040b55;text-align:center;}
+.naval-intro-card{padding:15px 17px 19px;}
+.naval-hero-scene{height:clamp(170px,38vw,255px);margin-bottom:15px;overflow:hidden;border:1px solid #bd91c35c;border-radius:17px;background:#253450;box-shadow:inset 0 -14px 40px #0b1b3c66,0 8px 26px #05040b66;}
+.naval-hero-scene svg{display:block;width:100%;height:100%;object-fit:cover;}
+.naval-intro-card h2,.naval-handoff-card h2,.naval-shot-card h2,.naval-finish-card h2{margin:6px 0 8px;color:#fff1fa;font:700 clamp(21px,4vw,29px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.035em;}
+.naval-intro-card>p,.naval-handoff-card>p,.naval-shot-card>p,.naval-finish-card>p{max-width:510px;margin:0 auto 15px;color:#c7b9d2;font-size:12px;line-height:1.65;}
+.naval-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0;}
+.naval-rule{display:grid;gap:5px;min-width:0;padding:10px 6px;border:1px solid #443750;border-radius:13px;background:#211b2d;}
+.naval-rule b{color:#ffadd7;font:700 17px 'Space Grotesk',sans-serif;}
+.naval-rule span{color:#c9bdd3;font-size:9px;line-height:1.35;}
+.naval-record{color:#e1cce2!important;font-size:10px!important;margin-bottom:13px!important;}
+.naval-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 15px;border:1px solid #58456b;border-radius:12px;background:linear-gradient(145deg,#30253d,#211a2d);color:#f8e9f6;font:700 11px 'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation;transition:transform .16s,border-color .16s,filter .16s,background .16s;}
+.naval-button:hover,.naval-button:focus-visible{border-color:#efa0cb;filter:brightness(1.12);transform:translateY(-1px);}
+.naval-button:active{transform:translateY(1px) scale(.98);}
+.naval-button-primary{width:100%;min-height:49px;border:0;background:linear-gradient(110deg,#ff9ed2,#c7a7ff);color:#23172d;font-weight:800;box-shadow:0 8px 23px #bd74c526;}
+.naval-button:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none;}
+.naval-button-quiet{background:#201a2a;}
+.naval-topbar,.naval-hud{display:flex;align-items:center;gap:9px;min-height:54px;padding:8px 11px;border:1px solid #3b3048;border-radius:15px;background:#191522;}
+.naval-current-player,.naval-turn-chip{display:flex;align-items:center;gap:9px;min-width:0;margin-right:auto;color:#f4dced;font-size:10px;font-weight:800;letter-spacing:.1em;}
+.naval-current-player img,.naval-turn-chip img{width:35px;height:35px;border:2px solid #f49bcc;border-radius:50%;object-fit:cover;object-position:center 32%;box-shadow:0 0 13px #f47bc244;}
+.naval-icon-button{flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;font-size:16px;}
+.naval-board-card{padding:13px 12px 12px;border:1px solid #453653;border-radius:18px;background:radial-gradient(ellipse at 50% 0,#5a3f6940,transparent 60%),linear-gradient(150deg,#211b2c,#181521);box-shadow:0 12px 32px #06040c55;}
+.naval-instruction{min-height:19px;margin:0 0 11px;color:#c8b9d2;text-align:center;font-size:10px;line-height:1.45;}
+.naval-board{width:min(100%,490px);margin:0 auto;display:grid;grid-template-columns:25px repeat(8,minmax(0,1fr));gap:3px;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+.naval-corner,.naval-axis{display:grid;place-items:center;min-width:0;color:#b5a8bf;font-size:9px;font-weight:800;}
+.naval-axis-letter{color:#f2cde4;}
+.naval-axis-number{font-size:9px;color:#f2cde4;}
+.naval-cell{position:relative;min-width:0;aspect-ratio:1;padding:0;border:1px solid #4b6a81;border-radius:7px;background:linear-gradient(145deg,#31546e,#213c59);color:#fff1f6;font:800 clamp(15px,3.6vw,22px) 'Space Grotesk',sans-serif;box-shadow:inset 0 1px #ffffff15,0 3px 0 #121a2b;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s;overflow:hidden;}
+.naval-cell::before{content:"";position:absolute;inset:1px;border-radius:5px;background:linear-gradient(145deg,#9ed2df0c,transparent 58%);pointer-events:none;}
+.naval-cell:hover:not(:disabled){z-index:1;border-color:#c6f2ec;box-shadow:0 0 14px #86e2dd45,inset 0 1px #ffffff2a;transform:translateY(-1px);}
+.naval-cell:active:not(:disabled){transform:scale(.94);}
+.naval-cell:disabled{cursor:default;}
+.naval-has-ship{border-color:#dea4c4;background:linear-gradient(145deg,#d89db6,#795275);box-shadow:inset 0 2px #fff5,0 3px 0 #1e2035;}
+.naval-has-ship::after{content:"";position:absolute;inset:4px;border:1px solid #ffe1eb55;border-radius:4px;background:linear-gradient(160deg,#ffffff22,transparent 52%);}
+.naval-ship-start:not(.naval-ship-vertical){border-radius:12px 5px 5px 12px;}
+.naval-ship-end:not(.naval-ship-vertical){border-radius:5px 12px 12px 5px;}
+.naval-ship-vertical.naval-ship-start{border-radius:12px 12px 5px 5px;}
+.naval-ship-vertical.naval-ship-end{border-radius:5px 5px 12px 12px;}
+.naval-fleet-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.naval-ship-choice{display:grid;justify-items:center;align-content:center;gap:5px;min-width:0;min-height:79px;padding:9px 4px;background:#201a2c;text-align:center;}
+.naval-ship-choice.selected{border-color:#f19aca;background:linear-gradient(145deg,#3a2941,#251c33);box-shadow:0 0 17px #e779bd25;}
+.naval-ship-choice.placed{opacity:.52;}
+.naval-ship-choice b{font-size:10px;line-height:1.2;}
+.naval-ship-choice small{color:#ab9ab7;font-size:8px;}
+.naval-ship-mark{display:flex;gap:2px;max-width:94%;height:13px;align-items:center;justify-content:center;}
+.naval-ship-mark i{display:block;width:11px;height:8px;border:1px solid #efc0d8;border-radius:3px;background:linear-gradient(140deg,#d89bb6,#785477);}
+.naval-placement-row{display:flex;gap:8px;}
+.naval-placement-row>.naval-button{flex:1;}
+.naval-direction.selected{border-color:#f09bc7;background:#3d2a43;color:#ffdaec;}
+.naval-placement-actions .naval-button{font-size:10px;}
+.naval-finish{margin-top:0;}
+.naval-handoff-card{max-width:540px;margin:5vh auto 0;padding:clamp(22px,5vw,38px);}
+.naval-handoff-mark{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 15px;border:1px solid #cb91bf99;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffbeda,#a369a4 65%,#403250);box-shadow:0 0 34px #ed85c244;color:white;font-size:34px;animation:navalFloat 3s ease-in-out infinite;}
+.naval-kicker{display:block;color:#ef9dc9;font-size:8px;font-weight:800;letter-spacing:.22em;}
+.naval-pass-strip{display:flex;justify-content:center;gap:13px;margin:20px 0;}
+.naval-player-chip{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #413348;border-radius:13px;background:#1b1726;color:#cbbbd3;font-size:10px;}
+.naval-player-chip.active{border-color:#e99ac9;background:#30223a;color:#fff0f8;box-shadow:0 0 17px #e887c425;}
+.naval-player-chip img{width:32px;height:32px;object-fit:cover;object-position:center 33%;border-radius:50%;}
+.naval-hud{flex-wrap:wrap;}
+.naval-turn-chip{font-size:9px;}
+.naval-score-chip{display:grid;justify-items:center;gap:1px;min-width:54px;}
+.naval-score-chip small{color:#a99bb4;font-size:7px;letter-spacing:.15em;}
+.naval-score-chip b{color:#ffd7eb;font:700 17px 'Space Grotesk',sans-serif;}
+.naval-reset-button{min-height:40px;padding:0 10px;font-size:9px;}
+.naval-aim-hint{display:flex;align-items:baseline;justify-content:center;gap:5px;color:#baaec5;font-size:10px;text-align:center;}
+.naval-aim-hint b{color:#ffb7d8;}
+.naval-shot-hit{border-color:#ffd2df;background:radial-gradient(circle,#ffb7d9 0 7%,#b54f84 28%,#693b68 72%);color:#fff6f8;text-shadow:0 0 10px #fff;box-shadow:0 0 16px #ff73b65c,inset 0 0 13px #fff3;animation:hitPing .45s ease-out;}
+.naval-shot-miss{border-color:#9fd7e766;background:radial-gradient(circle at 50% 53%,#c7eef1 0 8%,#6399b5 10% 20%,#264764 58%);color:#d8f8f6;font-size:20px;}
+.naval-legend{display:flex;justify-content:center;gap:15px;margin-top:13px;color:#b8adbf;font-size:9px;}
+.legend-hit{color:#ffadd2}.legend-miss{color:#a9e1e7}.legend-open{color:#8ea5bc;}
+.naval-tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.naval-mini-score{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1px solid #392e46;border-radius:12px;background:#191522;color:#bcaec6;font-size:9px;}
+.naval-mini-score.active{border-color:#d989bb;color:#ffe4f2;}
+.naval-mini-score b{color:#f1b5d4;font-size:9px;}
+.naval-shot-card{max-width:500px;margin:7vh auto 0;padding:30px 22px;}
+.naval-shot-card.hit{border-color:#d577a8;background:radial-gradient(ellipse at 50% 0,#f088be2c,transparent 54%),linear-gradient(150deg,#282035,#171522 72%);}
+.naval-shot-card.miss{background:radial-gradient(ellipse at 50% 0,#6ca4c12a,transparent 54%),linear-gradient(150deg,#202133,#171522 72%);}
+.naval-shot-mark{display:grid;place-items:center;width:82px;height:82px;margin:0 auto 18px;border:1px solid #9c79a2;border-radius:50%;background:radial-gradient(circle at 40% 34%,#9270a4,#37324f 74%);color:#ffbad9;font:700 47px 'Space Grotesk',sans-serif;box-shadow:0 0 30px #c371ac44;}
+.naval-shot-card.miss .naval-shot-mark{color:#b7edf0;}
+.naval-result-wave{display:flex;justify-content:center;align-items:center;gap:5px;height:20px;margin:14px auto 16px;}
+.naval-result-wave span{display:block;width:28px;height:7px;border:1px solid #9ddfe282;border-radius:50%;animation:resultRipple 1.2s ease-out infinite;}
+.naval-result-wave span:nth-child(2){animation-delay:.25s}.naval-result-wave span:nth-child(3){animation-delay:.5s}
+.naval-finish-card{max-width:500px;margin:4vh auto 0;padding:30px 22px;}
+.naval-winner-photo{display:block;width:104px;height:104px;object-fit:cover;object-position:center 34%;margin:0 auto 16px;padding:4px;border:2px solid #ffd0e7;border-radius:50%;box-shadow:0 0 34px #f47bc25c;}
+.naval-final-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:18px 0;color:#d7c9dd;font-size:9px;}
+.naval-finish-card>.naval-button{width:100%;margin-top:8px;}
+.naval-finish-card>.naval-button-quiet{margin-top:6px;}
+.bonk-stage{background:radial-gradient(ellipse at 50% 65%,#72517d,#302841 59%,#1b1728);}
+.bonk-stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#8d476f52,transparent 22% 78%,#8d476f52),radial-gradient(ellipse at 50% 0,#ffe6bc20,transparent 61%);}
+.bonk-spotlight{position:absolute;z-index:0;top:-55px;left:50%;width:min(84%,440px);height:260px;transform:translateX(-50%);background:linear-gradient(180deg,#ffeac02b,#f4a9d20c 60%,transparent);clip-path:polygon(37% 0,63% 0,100% 100%,0 100%);}
+.bonk-floor{position:absolute;z-index:1;bottom:0;left:-6%;width:112%;height:28%;border-top:2px solid #f0c2d244;background:repeating-linear-gradient(174deg,transparent 0 18px,#ffffff0a 19px 20px),linear-gradient(#47374c,#241e31);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);}
+.boxing-ring{position:absolute;z-index:2;left:0;right:0;bottom:3px;height:68%;opacity:0;transform:translateY(28px) scale(.88);transform-origin:center bottom;pointer-events:none;transition:opacity .24s ease,transform .42s cubic-bezier(.2,.8,.25,1);}
+.boxing-ring svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 8px #100b1b88);}
+.boxing-round .boxing-ring{opacity:1;transform:translateY(0) scale(1);}
+.boxing-round .bonk-spotlight{opacity:.9;filter:brightness(1.7);}
+.ring-round-label{position:absolute;z-index:7;top:12px;right:13px;padding:6px 10px;border:1px solid #f6d0e587;border-radius:20px;background:#25192dc9;color:#ffe4f4;font:800 8px 'DM Sans',sans-serif;letter-spacing:.15em;box-shadow:0 3px 14px #100b1b88;opacity:0;transform:translateY(-5px);transition:opacity .2s,transform .2s;pointer-events:none;}
+.boxing-round .ring-round-label{opacity:1;transform:translateY(0);}
+.bonk-character.ring-entry{animation:ringEntrance .95s cubic-bezier(.18,.84,.25,1.12) both;}
+.boxing-round.stage-party::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 18%,#fff0c833 0 2px,transparent 3px),radial-gradient(circle at 79% 26%,#ffd4e933 0 2px,transparent 3px),radial-gradient(circle at 25% 61%,#fff0c833 0 1px,transparent 2px),radial-gradient(circle at 74% 65%,#ffd4e933 0 2px,transparent 3px);animation:ringLights 1.7s ease-in-out infinite alternate;}
+.bonk-stage.stage-party .ring-round-label{border-color:#ffe3a4;color:#ffe9bd;box-shadow:0 0 15px #ffd98c44;}
+.bonk-character{z-index:3;}
+.bonk-character.stickman img{position:absolute;top:0;left:50%;width:78px;height:108px;transform:translateX(-50%);object-position:center 50%;border-radius:50%;border-width:4px;z-index:2;}
+.bonk-character.stickman .stick-body{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none;}
+.bonk-character.stickman .injury-casts{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none;}
+.injury-casts g{opacity:0;transform:scale(.92);transform-box:fill-box;transform-origin:center;transition:opacity .55s ease,transform .55s ease;}
+.has-arm-cast[data-cast-side="left"] .cast-arm-left,.has-arm-cast[data-cast-side="right"] .cast-arm-right,
+.has-leg-cast[data-cast-side="left"] .cast-leg-left,.has-leg-cast[data-cast-side="right"] .cast-leg-right,
+.has-extremity-casts[data-cast-side="left"] .cast-hand-left,.has-extremity-casts[data-cast-side="right"] .cast-hand-right,
+.has-extremity-casts[data-cast-side="left"] .cast-foot-left,.has-extremity-casts[data-cast-side="right"] .cast-foot-right{opacity:1;transform:scale(1);}
+.bonk-character.has-arm-cast .injury-casts{filter:drop-shadow(0 1px 2px #241b2c88);}
+.bonk-character.has-extremity-casts .cast-hand-left,.bonk-character.has-extremity-casts .cast-hand-right{filter:drop-shadow(0 1px 1px #fff8);}
+.impact-tool{position:absolute;z-index:6;right:calc(50% - 152px);top:48px;font-size:45px;opacity:0;filter:drop-shadow(0 8px 6px #120b1e99);pointer-events:none;}
+.impact-tool.tool-swing{animation:toolCartoonSwing .47s cubic-bezier(.25,.75,.2,1);}
+.cartoon-blush{position:absolute;z-index:4;top:62px;width:13px;height:8px;border-radius:50%;background:#f17ca188;filter:blur(2px);opacity:.4;}
+.cartoon-blush-left{left:35px}.cartoon-blush-right{right:35px;}
+.cartoon-bruises{position:absolute;z-index:4;left:50%;top:0;width:94px;height:94px;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .25s;}
+.cartoon-bruises::before,.cartoon-bruises::after{content:"";position:absolute;top:44px;width:25px;height:16px;border-radius:48% 54% 58% 46%;background:radial-gradient(ellipse at 51% 44%,#373044d9 0 12%,#5b476fd4 30%,#795a80b8 51%,#a77591a1 66%,#bd879900 85%),radial-gradient(ellipse at 47% 72%,#b85c7c66,transparent 65%);box-shadow:inset 0 -2px 3px #3b304b55,0 1px 1px #f1c5d222;mix-blend-mode:multiply;filter:blur(.6px);}
+.cartoon-bruises::before{left:8px;transform:rotate(-12deg)}.cartoon-bruises::after{right:8px;transform:rotate(12deg)}
+.cartoon-tears{position:absolute;z-index:5;left:50%;top:0;width:94px;height:94px;transform:translateX(-50%);pointer-events:none;opacity:0;}
+.cartoon-tears i{position:absolute;top:48px;width:4px;height:20px;border-radius:60% 45% 64% 56%;background:linear-gradient(90deg,#88c9eea8,#e6fbffed 43%,#68bce8ba);box-shadow:0 1px 3px #17233b55;opacity:0;}
+.cartoon-tears i::after{content:"";position:absolute;left:-1px;bottom:-3px;width:6px;height:8px;border-radius:65% 35% 65% 45%;background:linear-gradient(135deg,#e9fcff,#79c7ed);}
+.cartoon-tears i:first-child{left:18px}.cartoon-tears i:last-child{right:18px;}
+.cartoon-bruised .cartoon-bruises{opacity:1;animation:bruisePop .36s ease-out;}
+.cartoon-bruised .cartoon-blush{opacity:.14;}
+.expression-crying .cartoon-tears{opacity:1;}
+.expression-crying .cartoon-tears i{animation:tearFall 1.05s ease-in infinite;}
+.expression-crying .cartoon-tears i:last-child{animation-delay:.48s;}
+.expression-crying img{filter:saturate(.92) brightness(1.02);}
+@keyframes fleetFloat{50%{transform:translateY(-5px)}}
+@keyframes sonarPulse{0%{transform:translate(-50%,-50%) scale(.45);opacity:.85}100%{transform:translate(-50%,-50%) scale(2.8);opacity:0}}
+@keyframes fleetBlink{to{opacity:.55;transform:scale(.78)}}
+@keyframes navalFloat{50%{transform:translateY(-7px) rotate(-3deg)}}
+@keyframes hitPing{45%{transform:scale(1.12)}}
+@keyframes resultRipple{0%{transform:scale(.65);opacity:.85}100%{transform:scale(1.6);opacity:0}}
+@keyframes toolCartoonSwing{0%{opacity:0;transform:translate(45px,-16px) rotate(35deg) scale(.55)}45%{opacity:1;transform:translate(-25px,20px) rotate(-18deg) scale(1.12)}100%{opacity:0;transform:translate(-48px,42px) rotate(-35deg) scale(.78)}}
+@keyframes bruisePop{0%{transform:translateX(-50%) scale(.55)}70%{transform:translateX(-50%) scale(1.12)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes tearFall{0%{transform:translateY(0) scale(.8);opacity:0}20%{opacity:1}100%{transform:translateY(26px) scale(1);opacity:0}}
+@keyframes ringEntrance{0%{opacity:.1;transform:translateY(48px) scale(.66)}58%{opacity:1;transform:translateY(-7px) scale(1.07)}78%{transform:translateY(2px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ringLights{to{opacity:.4;filter:brightness(1.3)}}
+@media(max-width:560px){
+  .naval-intro-card{padding:11px 10px 14px;border-radius:17px;}
+  .naval-hero-scene{height:clamp(154px,50vw,210px);border-radius:13px;}
+  .naval-board-card{padding:10px 8px;border-radius:14px;}
+  .naval-board{grid-template-columns:20px repeat(8,minmax(0,1fr));gap:2px;}
+  .naval-cell{border-radius:5px;font-size:18px;box-shadow:inset 0 1px #ffffff12,0 2px 0 #121a2b;}
+  .naval-has-ship::after{inset:3px;}
+  .naval-axis,.naval-axis-number{font-size:8px;}
+  .naval-fleet-picker{gap:5px;}
+  .naval-ship-choice{min-height:74px;padding:7px 2px;}
+  .naval-ship-choice b{font-size:9px;}
+  .naval-ship-choice small{font-size:7px;}
+  .naval-ship-mark i{width:9px;height:7px;}
+  .naval-placement-row{gap:6px;}
+  .naval-placement-row .naval-button{min-height:44px;padding:0 7px;font-size:9px;}
+  .naval-hud{gap:5px;padding:6px;}
+  .naval-turn-chip{gap:5px;font-size:8px;letter-spacing:.04em;}
+  .naval-turn-chip img{width:30px;height:30px;}
+  .naval-reset-button{min-height:40px;padding:0 7px;font-size:8px;}
+  .naval-legend{gap:9px;font-size:8px;}
+  .naval-handoff-card,.naval-shot-card,.naval-finish-card{padding:24px 15px;border-radius:18px;}
+  .impact-tool{right:calc(50% - 132px);top:43px;font-size:38px;}
+  .bonk-spotlight{height:230px;}
+  .bonk-character.ring-entry{animation:ringEntranceMobile .95s cubic-bezier(.18,.84,.25,1.12) both;}
+}
+@media(max-width:360px){
+  .naval-board{grid-template-columns:18px repeat(8,minmax(0,1fr));gap:1px;}
+  .naval-cell{border-radius:4px;font-size:16px;}
+  .naval-placement-row .naval-button{font-size:8px;padding:0 5px;}
+  .naval-turn-chip{font-size:7px;}
+}
+@keyframes ringEntranceMobile{0%{opacity:.1;transform:translateY(42px) scale(.62,.62)}58%{opacity:1;transform:translateY(-6px) scale(1,.97)}78%{transform:translateY(2px) scale(.91,.94)}100%{opacity:1;transform:scale(.93)}}
+@media(prefers-reduced-motion:reduce){.fleet-preview-ship,.sonar-ring,.fleet-star,.naval-handoff-mark,.naval-shot-hit,.naval-result-wave span,.impact-tool.tool-swing,.cartoon-bruised .cartoon-bruises,.expression-crying .cartoon-tears i,.boxing-ring,.boxing-round.stage-party::after,.bonk-character.ring-entry{animation-duration:.01ms!important;animation-iteration-count:1!important;}}

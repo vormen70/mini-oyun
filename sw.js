@@ -1,6 +1,6 @@
-const CACHE = 'recep-cansu-mini-oyunlar-v11';
+const CACHE = 'recep-cansu-mini-oyunlar-v20';
 const FILES = [
-  './', './index.html', './styles.css', './effects.css', './rescue.css', './couple.css', './app.js', './manifest.webmanifest',
+  './', './index.html', './styles.css', './effects.css', './rescue.css', './couple.css', './polish.css', './battleship.css', './app.js', './manifest.webmanifest',
   './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png',
   './assets/recep-yedek.svg', './assets/cansu-yedek.svg',
   './assets/recep-kafa.jpeg', './assets/cansu-opucuk.jpeg',

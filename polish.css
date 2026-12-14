@@ -1,0 +1,138 @@
+/* Detailed room artwork and shared phone/tablet refinements. */
+#loveSceneIcon{display:grid;place-items:center}
+#loveSceneIcon svg{display:block;width:36px;height:36px;filter:drop-shadow(0 3px 6px #f47bc244)}
+.room-stage.room-scene{position:relative;width:100%;height:clamp(190px,46vw,330px);min-height:0;margin:4px auto 12px;overflow:hidden;border:1px solid #f4d2e673;border-radius:18px;background:#251c2b;box-shadow:0 12px 30px #08050e66,inset 0 0 28px #fff2;isolation:isolate;}
+.room-illustration{display:block;width:100%;height:100%;}
+.room-scene .window-stars circle{animation:windowTwinkle 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center;}
+.room-scene .window-stars circle:nth-child(even){animation-delay:.8s;}
+.room-scene .bulb{filter:drop-shadow(0 0 7px #ffd98a);animation:bulbGlow 1.8s ease-in-out infinite alternate;}
+.room-scene .bulb.b2{animation-delay:.45s}.room-scene .bulb.b3{animation-delay:.9s}
+.room-scene .floor-lamp{animation:lampBreath 3.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 60%;}
+.room-scene .candle-set path[fill="#ffd375"]{animation:candleFlicker .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%;}
+.room-scene .seat-pouf,.room-scene .seat-daybed,.room-scene .fairy-lights,.room-scene .candle-set,.room-scene .rug-round,.room-scene .rug-crescent,.room-scene .plant-daisies,.room-scene .plant-roses{display:none;}
+.room-scene[data-seat="pouf"] .seat-sofa,.room-scene[data-seat="daybed"] .seat-sofa{display:none;}
+.room-scene[data-seat="pouf"] .seat-pouf,.room-scene[data-seat="daybed"] .seat-daybed{display:inline;}
+.room-scene[data-light="candles"] .floor-lamp,.room-scene[data-light="fairy-lights"] .floor-lamp{display:none;}
+.room-scene[data-light="candles"] .candle-set,.room-scene[data-light="fairy-lights"] .fairy-lights{display:inline;}
+.room-scene[data-rug="round"] .rug-ornate,.room-scene[data-rug="crescent"] .rug-ornate{display:none;}
+.room-scene[data-rug="round"] .rug-round,.room-scene[data-rug="crescent"] .rug-crescent{display:inline;}
+.room-scene[data-plant="daisies"] .plant-leafy,.room-scene[data-plant="roses"] .plant-leafy{display:none;}
+.room-scene[data-plant="daisies"] .plant-daisies,.room-scene[data-plant="roses"] .plant-roses{display:inline;}
+.room-scene[data-theme="rose"] #roomWall stop:first-child{stop-color:#815d71}.room-scene[data-theme="rose"] #roomWall stop:last-child{stop-color:#503344}
+.room-scene[data-theme="rose"] #windowSky stop:first-child{stop-color:#463753}.room-scene[data-theme="rose"] #windowSky stop:last-child{stop-color:#e9a38e}
+.room-scene[data-theme="rose"] .curtain{fill:#96516c}.room-scene[data-theme="rose"] .seat-sofa path:nth-of-type(1),.room-scene[data-theme="rose"] .seat-daybed path:first-of-type{fill:#98536f}
+.room-scene[data-theme="sea"] #roomWall stop:first-child{stop-color:#597681}.room-scene[data-theme="sea"] #roomWall stop:last-child{stop-color:#344754}
+.room-scene[data-theme="sea"] #windowSky stop:first-child{stop-color:#31506b}.room-scene[data-theme="sea"] #windowSky stop:last-child{stop-color:#9dc9c4}
+.room-scene[data-theme="sea"] .curtain{fill:#517986}.room-scene[data-theme="sea"] .seat-sofa path:nth-of-type(1),.room-scene[data-theme="sea"] .seat-daybed path:first-of-type{fill:#527987}
+.room-scene[data-theme="sea"] .rug-ornate ellipse:first-child,.room-scene[data-theme="sea"] .rug-round ellipse:first-child{fill:#557c81}
+.room-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:620px;}
+.room-choice{display:grid;grid-template-rows:34px auto;align-content:center;justify-items:center;gap:7px;min-width:0;min-height:82px;padding:9px 7px;border-radius:13px;text-align:center;font-size:clamp(9px,2vw,12px);line-height:1.3;}
+.room-choice::before{content:"";display:block;width:min(100%,94px);height:34px;border:1px solid #ffffff24;border-radius:9px;box-shadow:inset 0 0 12px #0002,0 2px 7px #0002;background:linear-gradient(145deg,#795778,#3a3049);}
+.room-choice[data-room-key="theme"][data-room-value="rose"]::before{background:radial-gradient(ellipse at 70% 20%,#f0c4b955,transparent 55%),linear-gradient(145deg,#bd8197 0 48%,#80536c 49% 68%,#4a3447 69%);}
+.room-choice[data-room-key="theme"][data-room-value="night"]::before{background:radial-gradient(circle at 75% 28%,#f7e1bd 0 4px,transparent 5px),linear-gradient(145deg,#48506c,#39364f 55%,#282532);}
+.room-choice[data-room-key="theme"][data-room-value="sea"]::before{background:linear-gradient(160deg,#9ccac4 0 43%,#658f9a 44% 68%,#3c5d6b 69%);}
+.room-choice[data-room-key="seat"]::before{background:linear-gradient(180deg,transparent 0 42%,#d394ab 43% 78%,#76506e 79%),linear-gradient(90deg,transparent 8%,#78516b 9% 18%,transparent 19% 81%,#78516b 82% 91%,transparent 92%),linear-gradient(#403347,#403347);}
+.room-choice[data-room-value="pouf"]::before{background:radial-gradient(ellipse at 50% 68%,#e2b1c0 0 27%,#98657d 29% 44%,transparent 46%),linear-gradient(#403347,#403347);}
+.room-choice[data-room-value="daybed"]::before{background:linear-gradient(180deg,transparent 0 40%,#f0d5d1 41% 52%,#c58a9d 53% 77%,#70536d 78%),linear-gradient(#403347,#403347);}
+.room-choice[data-room-key="light"]::before{background:radial-gradient(ellipse at 50% 50%,#ffd98b 0 8%,#ffd98b55 9% 30%,transparent 56%),linear-gradient(#41364c,#292333);}
+.room-choice[data-room-value="candles"]::before{background:radial-gradient(circle at 50% 58%,#ffd88555,transparent 34%),linear-gradient(90deg,transparent 24%,#f6dfc4 25% 31%,transparent 32% 45%,#f6dfc4 46% 54%,transparent 55% 69%,#f6dfc4 70% 76%,transparent 77%),linear-gradient(#41364c,#292333);}
+.room-choice[data-room-value="fairy-lights"]::before{background:radial-gradient(circle at 20% 43%,#ffe5a6 0 3px,transparent 4px),radial-gradient(circle at 40% 58%,#ffe5a6 0 3px,transparent 4px),radial-gradient(circle at 60% 50%,#ffe5a6 0 3px,transparent 4px),radial-gradient(circle at 80% 42%,#ffe5a6 0 3px,transparent 4px),linear-gradient(#54405a,#292333);}
+.room-choice[data-room-key="rug"]::before{background:radial-gradient(ellipse at 50% 55%,#d5a1b2 0 30%,#754e6b 31% 46%,transparent 48%),linear-gradient(#45354d,#292333);}
+.room-choice[data-room-value="round"]::before{background:radial-gradient(ellipse at 50% 55%,#e0bdc4 0 30%,#9b6b80 31% 44%,#5f435e 45% 53%,transparent 55%),linear-gradient(#45354d,#292333);}
+.room-choice[data-room-value="crescent"]::before{background:radial-gradient(circle at 55% 50%,#f5e8c4 0 11%,transparent 12%),radial-gradient(circle at 60% 45%,#514b6a 0 10%,transparent 11%),radial-gradient(ellipse at 50% 78%,#72718c 0 24%,transparent 25%),linear-gradient(#45354d,#292333);}
+.room-choice[data-room-key="plant"]::before{background:radial-gradient(ellipse at 40% 42%,#9cae82 0 11%,transparent 12%),radial-gradient(ellipse at 61% 37%,#b1be8c 0 11%,transparent 12%),linear-gradient(0deg,#bf8c84 0 38%,transparent 39%),linear-gradient(#47374c,#292333);}
+.room-choice[data-room-value="daisies"]::before{background:radial-gradient(circle at 33% 35%,#f5d68f 0 4px,#fff2dc 5px 9px,transparent 10px),radial-gradient(circle at 65% 28%,#f5d68f 0 4px,#fff2dc 5px 9px,transparent 10px),radial-gradient(circle at 52% 52%,#f5d68f 0 4px,#fff2dc 5px 9px,transparent 10px),linear-gradient(0deg,#bf8c84 0 38%,transparent 39%),linear-gradient(#47374c,#292333);}
+.room-choice[data-room-value="roses"]::before{background:radial-gradient(circle at 35% 34%,#c95f83 0 8px,transparent 9px),radial-gradient(circle at 65% 30%,#e0879e 0 8px,transparent 9px),radial-gradient(circle at 52% 52%,#b94c74 0 8px,transparent 9px),linear-gradient(0deg,#bf8c84 0 38%,transparent 39%),linear-gradient(#47374c,#292333);}
+.room-choice:hover::before,.room-choice:focus-visible::before{border-color:#ffc6e2;filter:brightness(1.13);}
+
+/* Keep all four games comfortable on touch screens and narrow viewports. */
+button{ -webkit-tap-highlight-color:transparent; }
+.game-card .primary-button{min-height:44px;}
+.platform-controls button,.canvas-hud button,.rescue-hud button{min-width:44px;min-height:44px;touch-action:manipulation;}
+.platform-controls button{touch-action:none;}
+.love-choice,.tool,.character-choice,.primary-button,.secondary-button{touch-action:manipulation;}
+.love-memory-card{min-width:44px;min-height:44px;}
+@media(min-width:561px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:560px){
+  body{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));}
+  .game-grid{grid-template-columns:minmax(0,1fr);}
+  .game-card .primary-button{min-height:44px;padding:0 12px;}
+  .room-stage.room-scene{height:clamp(190px,60vw,270px);border-radius:14px;}
+  .room-options{gap:6px;}
+  .room-choice{min-height:78px;padding:8px 5px;font-size:10px;}
+  .room-choice::before{height:31px;}
+  .platform-frame{min-height:190px;}
+  .platform-controls{gap:10px;margin:12px auto;}
+  .platform-controls .move-controls{gap:8px;}
+  .platform-controls button{width:58px;height:54px;}
+  .platform-controls .jump-button{width:104px;min-height:54px;}
+  .bonk-controls button{min-height:44px;}
+  .rescue-hud{grid-template-columns:minmax(70px,1fr) repeat(3,minmax(28px,.4fr)) 44px 44px;gap:4px;padding:7px 5px;}
+  .rescue-hud>span{font-size:7px}.rescue-hud>span b{font-size:9px}
+  .tool{min-height:68px;}
+  .canvas-hud button{width:40px;height:40px;}
+}
+@media(max-width:360px){
+  .topbar{gap:8px;}.brand{font-size:13px}.brand-mark{width:31px;height:31px}.top-note{font-size:8px;}
+  .room-options{gap:5px}.room-choice{padding:7px 3px;font-size:9px;}
+  .love-hud{grid-template-columns:minmax(0,1fr) auto auto;}
+  .rescue-hud{grid-template-columns:minmax(66px,1fr) repeat(3,minmax(27px,.4fr)) 44px 44px;gap:3px;padding:6px 5px;}
+  .rescue-hud>span{font-size:7px}.rescue-hud>span b{font-size:9px}
+  .platform-controls button{width:52px;height:50px;}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .platform-frame{width:min(100%,100vh);}
+  .platform-controls{margin:7px auto;}
+  .screen{padding-top:8px;padding-bottom:20px;}
+  .section-heading{margin:7px 0 11px;}
+  .bonk-stage{height:min(230px,48vh);}
+}
+@keyframes windowTwinkle{to{opacity:.4;transform:scale(.72)}}
+@keyframes bulbGlow{to{opacity:.56;filter:drop-shadow(0 0 3px #ffd98a)}}
+@keyframes lampBreath{to{filter:brightness(1.09)}}
+@keyframes candleFlicker{to{transform:scale(.86,.93);opacity:.74}}
+
+/* Cinematic, animated depth scenes for the date story chapter. */
+#loveContent.date-options,#loveContent.date-ending{max-width:690px;}
+#loveContent.date-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;}
+#loveContent.date-ending{display:grid;gap:9px;}
+.date-world{position:relative;grid-column:1/-1;width:100%;aspect-ratio:900/440;min-height:0;overflow:hidden;border:1px solid #f2c5dc88;border-radius:20px;background:#28243a;box-shadow:0 18px 42px #09061188,0 0 30px #ea84c51b;perspective:1200px;transform-style:preserve-3d;isolation:isolate;animation:dateSceneReveal .7s cubic-bezier(.2,.76,.24,1) both;}
+.date-world::before,.date-world::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;}
+.date-world::before{background:radial-gradient(ellipse at 48% 48%,transparent 36%,#110e1c48 100%);}
+.date-world::after{mix-blend-mode:screen;opacity:.2;transition:background .5s,opacity .5s;}
+.date-world[data-mood="cozy"]::after{background:radial-gradient(ellipse at 50% 48%,#ffcb9540,transparent 68%);}
+.date-world[data-mood="adventure"]::after{background:radial-gradient(ellipse at 75% 30%,#bf9bff66,transparent 65%);opacity:.25;}
+.date-world[data-mood="memories"]::after{background:radial-gradient(ellipse at 28% 55%,#ff9ba855,transparent 65%);opacity:.24;}
+.date-illustration{display:block;width:100%;height:100%;object-fit:cover;transform:perspective(1000px) rotateX(.5deg);transform-origin:center bottom;}
+.date-scene-label{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 24px);padding:7px 10px;border:1px solid #fff8;border-radius:9px;background:#1a172bbf;color:#fff2dc;font-size:clamp(7px,1.25vw,9px);font-weight:800;letter-spacing:.12em;box-shadow:0 5px 16px #09061155;backdrop-filter:blur(8px);}
+.date-couple{transform-box:fill-box;transform-origin:center bottom;animation:coupleSceneFloat 4s ease-in-out infinite;filter:drop-shadow(0 7px 8px #17111e88);}
+.date-world[data-scene="beach"] .sea-waves{animation:waveDrift 6s ease-in-out infinite alternate;}
+.ferris-wheel{transform-box:view-box;transform-origin:698px 204px;animation:wheelTurn 24s linear infinite;}
+.wheel-cabins path{fill:#f0a9bf;stroke:#ffe6c0;stroke-width:4;filter:drop-shadow(0 0 5px #ffd988);}
+.night-stars circle:nth-child(odd){animation:nightTwinkle 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center;}
+.night-stars circle:nth-child(even){animation:nightTwinkle 2.3s .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center;}
+.fireflies circle{filter:drop-shadow(0 0 8px #ffdb91);animation:fireflyBlink 1.6s ease-in-out infinite alternate;}
+.fireflies circle:nth-child(even){animation-delay:.7s;}
+.date-world[data-mood="adventure"] .date-couple{animation-duration:2.4s;}
+.date-world[data-mood="memories"] .date-couple{animation-duration:5s;}
+.date-choice{min-height:64px;display:flex;align-items:center;justify-content:center;padding:11px 10px;text-align:center;line-height:1.4;font-size:clamp(10px,1.5vw,12px);border-color:#674c67;background:linear-gradient(145deg,#38243f,#251c34);}
+.date-choice[data-date-mood="cozy"]{background:linear-gradient(145deg,#513947,#322438);}
+.date-choice[data-date-mood="adventure"]{background:linear-gradient(145deg,#3e3558,#27243e);}
+.date-choice[data-date-mood="memories"]{background:linear-gradient(145deg,#563247,#302236);}
+.date-choice:hover,.date-choice:focus-visible{transform:translateY(-2px);border-color:#ffc2df;box-shadow:0 8px 22px #0e09194d;}
+#loveContent.date-ending .date-world{width:100%;}
+#loveContent.date-ending .love-note{text-align:center;}
+@keyframes dateSceneReveal{from{opacity:0;transform:translateY(12px) rotateX(2deg) scale(.985);filter:saturate(.78)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1);filter:saturate(1)}}
+@keyframes coupleSceneFloat{50%{transform:translateY(-3px)}}
+@keyframes waveDrift{to{transform:translateX(7px);opacity:.72}}
+@keyframes wheelTurn{to{transform:rotate(360deg)}}
+@keyframes nightTwinkle{to{opacity:.35;transform:scale(.7)}}
+@keyframes fireflyBlink{to{opacity:.35;transform:translateY(-5px)}}
+@media(max-width:560px){
+  #loveContent.date-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  .date-world{min-height:180px;aspect-ratio:1.75;border-radius:15px;}
+  .date-scene-label{left:8px;top:8px;padding:6px 8px;font-size:7px;letter-spacing:.08em;}
+  .date-choice{min-height:72px;padding:9px 5px;font-size:10px;}
+}
+@media(max-width:360px){.date-world{min-height:174px}.date-choice{padding:8px 3px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.date-world,.date-couple,.sea-waves,.ferris-wheel,.night-stars circle,.fireflies circle{animation-duration:.01ms!important;animation-iteration-count:1!important}}

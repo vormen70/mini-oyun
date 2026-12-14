@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Recep & Cansu – Mini Oyun Dünyası",
   "short_name": "R&C Mini Oyunlar",
-  "description": "Recep ve Cansu için dört mobil uyumlu, eğlenceli mini oyun.",
+  "description": "Recep ve Cansu için beş mobil uyumlu, eğlenceli mini oyun.",
   "lang": "tr-TR",
   "start_url": "./index.html",
   "scope": "./",
